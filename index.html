@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>The Handi House — Biryani, Served Slow</title>
-<meta name="description" content="A cinematic biryani restaurant sample concept by Gurugram Web Studio. Scroll to serve the next dish.">
+<meta name="description" content="A cinematic biryani restaurant sample concept by Horizon Web Studio. Scroll to serve the next dish.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700;1,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -242,6 +242,7 @@ footer b{color:var(--cream);font-family:var(--serif);letter-spacing:.12em}
   border-left:1px solid var(--line2);transform:translateX(105%);visibility:hidden;transition:transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s;
   display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .drawer.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.drawer[hidden]{display:none}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
 .drawer-head h3{font-family:var(--serif);font-size:28px;font-weight:800}
 .x-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--cream);font-size:17px}
@@ -507,7 +508,7 @@ footer b{color:var(--cream);font-family:var(--serif);letter-spacing:.12em}
     <h2 class="io"><span>Butter.</span><span class="gold-i">Ghee.</span><span>Patience.</span></h2>
     <div class="studio-cta io">
       <div>
-        <p class="sec-label">Gurugram Web Studio</p>
+        <p class="sec-label">Horizon Web Studio</p>
         <h3 style="margin-top:14px">Want a website <span class="gold-i">like this</span> for your business?</h3>
         <p>This page is a sample concept — imagine it with your restaurant, salon, café or store in the spotlight: cinematic scrolling, a working menu and an order flow your customers will actually enjoy. Tell us about your business and we will reply with ideas and a quote.</p>
       </div>
@@ -521,7 +522,7 @@ footer b{color:var(--cream);font-family:var(--serif);letter-spacing:.12em}
           <option>Something else</option>
         </select>
         <button class="btn-gold" type="submit" style="height:52px">Copy my enquiry</button>
-        <p style="font-size:12px;color:var(--muted);line-height:1.6">Copies a ready-to-send message — paste it to Gurugram Web Studio on WhatsApp or Instagram.</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6">Copies a ready-to-send message — paste it to Horizon Web Studio on WhatsApp or Instagram.</p>
       </form>
     </div>
   </div>
@@ -529,7 +530,7 @@ footer b{color:var(--cream);font-family:var(--serif);letter-spacing:.12em}
 
 <footer>
   <div><b>THE HANDI HOUSE</b><br>A sample restaurant concept — dishes &amp; prices are illustrative.</div>
-  <span class="sample-tag">Sample concept by Gurugram Web Studio</span>
+  <span class="sample-tag">Sample concept by Horizon Web Studio</span>
   <div>Menu · Process · Spices · Contact<br>Demo ordering — no real payment is taken.</div>
 </footer>
 
@@ -541,7 +542,7 @@ footer b{color:var(--cream);font-family:var(--serif);letter-spacing:.12em}
 
 <!-- cart drawer -->
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Your order">
+<aside class="drawer" id="drawer" aria-label="Your order" hidden>
   <div class="drawer-head"><h3>Your <span class="gold-i">order</span></h3><button class="x-btn" id="closeDrawer" aria-label="Close cart">✕</button></div>
   <div class="drawer-body">
     <p class="freebar" id="freeMsg"></p>
@@ -838,8 +839,18 @@ document.addEventListener("click",function(e){
 });
 $("#addCurrent").addEventListener("click",function(){addToCart(current,spice)});
 $("#mbAdd").addEventListener("click",function(){addToCart(current,spice)});
+var drawerTimer=null;
 function openDrawer(o){
-  $("#drawer").classList.toggle("open",o);
+  var d=$("#drawer");
+  clearTimeout(drawerTimer);
+  if(o){
+    d.hidden=false;
+    void d.offsetWidth; /* reflow so the slide-in transition runs */
+    d.classList.add("open");
+  }else{
+    d.classList.remove("open");
+    drawerTimer=setTimeout(function(){if(!d.classList.contains("open"))d.hidden=true},520);
+  }
   $("#scrim").classList.toggle("open",o||$("#modal").classList.contains("open"));
 }
 $("#cartBtn").addEventListener("click",function(){openDrawer(true)});
@@ -893,7 +904,7 @@ $("#checkoutBtn").addEventListener("click",function(){
       '<p class="ono">'+ono+'</p>'+
       '<p>Thank you, '+name.split(" ")[0]+'. Your demo order — '+items+' — is on dum and would arrive in about 45 minutes.<br>'+
       'Payment: <b>'+payMethod+'</b> · Total <b>₹'+t.total+'</b></p>'+
-      '<p style="font-size:12.5px;color:var(--muted)">This is a sample concept by Gurugram Web Studio — no real order was placed and no payment was taken.</p>'+
+      '<p style="font-size:12.5px;color:var(--muted)">This is a sample concept by Horizon Web Studio — no real order was placed and no payment was taken.</p>'+
       '<button class="checkout-btn" id="doneBtn" style="margin-top:14px">Back to the table</button></div>');
     cart=[]; renderCart();
     $("#doneBtn").addEventListener("click",function(){closeModal();openDrawer(false)});
@@ -904,10 +915,10 @@ $("#checkoutBtn").addEventListener("click",function(){
 $("#enqForm").addEventListener("submit",function(e){
   e.preventDefault();
   var f=new FormData(e.target);
-  var msg="Hi Gurugram Web Studio! I'm "+f.get("name")+" from "+f.get("business")+
+  var msg="Hi Horizon Web Studio! I'm "+f.get("name")+" from "+f.get("business")+
     ". I saw your biryani sample website and I want a similar one: "+f.get("type")+
     ". Please share ideas and a quote.";
-  function done(){toast("Enquiry copied — paste it to Gurugram Web Studio on WhatsApp/Instagram")}
+  function done(){toast("Enquiry copied — paste it to Horizon Web Studio on WhatsApp/Instagram")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(msg).then(done,function(){fallback()});
   }else fallback();
